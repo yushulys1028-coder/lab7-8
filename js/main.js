@@ -8,7 +8,6 @@
 
 // PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
-
 const pageTitle = document.querySelector("#pageTitle");
 pageTitle.textContent = "Lucia's Campus Cafe";
 
@@ -18,7 +17,6 @@ const note = document.querySelector("#note");
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
 //   change the button text between "Hide note" and "Show note",
 //   and update aria-expanded.
-
 function toggleNote() {
   note.classList.toggle("d-none");
 
@@ -35,7 +33,6 @@ noteBtn.addEventListener("click", toggleNote);
 
 // - Dark mode button (#themeBtn): switch data-bs-theme on <html>
 //   between "light" and "dark", change its text, and update aria-pressed.
-
 const themeBtn = document.querySelector("#themeBtn");
 const html = document.documentElement;
 
@@ -96,3 +93,27 @@ tourList.innerHTML = items.map(cardHTML).join("");
 
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+const savedCount = document.querySelector("#savedCount");
+savedCount.textContent = "0";
+
+function toggleSave(event) {
+  const button = event.target.closest(".save-btn");
+
+  if (!button) {
+    return;
+  }
+
+  button.classList.toggle("is-saved");
+
+  if (button.classList.contains("is-saved")) {
+    button.textContent = "Saved";
+    button.setAttribute("aria-pressed", "true");
+  } else {
+    button.textContent = "Save";
+    button.setAttribute("aria-pressed", "false");
+  }
+
+  savedCount.textContent = tourList.querySelectorAll(".save-btn.is-saved").length;
+}
+
+tourList.addEventListener("click", toggleSave);
